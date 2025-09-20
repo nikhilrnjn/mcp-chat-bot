@@ -1,0 +1,64 @@
+graph TB
+    subgraph "External Services"
+        QD[Qdrant Vector DB<br/>Port: 6333]
+        OL[Ollama LLM<br/>Port: 11434]
+        CEF[CEF API<br/>Future Integration]
+    end
+
+    subgraph "Core System"
+        UI[User Interface<br/>Interactive CLI]
+
+        subgraph "PDF QA System"
+            PQA[Enhanced PDF QA System<br/>enhanced_pdf_qa_system.py]
+            ORI[Original PDF QA<br/>pdf_qa_system.py]
+        end
+
+        subgraph "MCP Layer"
+            MCP_S[Custom MCP Server<br/>mcp_server.py<br/>Port: 8000]
+            MCP_C[MCP Client<br/>mcp_client.py]
+        end
+
+        subgraph "Configuration & Utils"
+            CFG[config.json]
+            LOG[Logging System<br/>logs/]
+            RUN[run_system.py]
+            SETUP[setup_local.py]
+        end
+    end
+
+    subgraph "Data Storage"
+        PDF[PDF Files<br/>pdfs/]
+        VDB[(Vector Database<br/>Embeddings)]
+        PROC[processed_files.json]
+    end
+
+    %% User Flow
+    UI --> PQA
+    PQA --> MCP_C
+    MCP_C -->|WebSocket| MCP_S
+    MCP_S --> CEF
+    MCP_S --> PQA
+    PQA --> OL
+
+    %% Data Flow
+    PDF --> PQA
+    PQA --> QD
+    QD --> VDB
+    PQA --> PROC
+
+    %% Configuration
+    CFG --> PQA
+    CFG --> MCP_S
+    LOG --> PQA
+    LOG --> MCP_S
+
+    %% Styling
+    classDef external fill:#e1f5fe
+    classDef core fill:#f3e5f5
+    classDef data fill:#e8f5e8
+    classDef config fill:#fff3e0
+
+    class QD,OL,CEF external
+    class UI,PQA,ORI,MCP_S,MCP_C core
+    class PDF,VDB,PROC data
+    class CFG,LOG,RUN,SETUP config

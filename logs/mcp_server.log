@@ -1,0 +1,21 @@
+2025-09-19 00:36:57,094 - mcp_server - INFO - [mcp_server.py:469] - Custom MCP Server initialized successfully
+2025-09-19 00:36:57,096 - mcp_server - INFO - [mcp_server.py:726] - Starting MCP Server on localhost:8000
+2025-09-19 00:36:57,153 - mcp_server - INFO - [mcp_server.py:736] - MCP Server running on ws://localhost:8000
+2025-09-19 00:36:57,153 - mcp_server - INFO - [mcp_server.py:737] - Available tools: ['enhance_pdf_context', 'classify_query', 'get_enhancement_info']
+2025-09-19 00:51:52,973 - mcp_server - INFO - [mcp_server.py:469] - Custom MCP Server initialized successfully
+2025-09-19 00:51:52,974 - mcp_server - INFO - [mcp_server.py:732] - Starting MCP Server on localhost:8000
+2025-09-19 00:51:53,039 - mcp_server - INFO - [mcp_server.py:742] - MCP Server running on ws://localhost:8000
+2025-09-19 00:51:53,101 - mcp_server - INFO - [mcp_server.py:743] - Available tools: ['enhance_pdf_context', 'classify_query', 'get_enhancement_info']
+2025-09-19 01:01:50,798 - mcp_server - INFO - [mcp_server.py:469] - Custom MCP Server initialized successfully
+2025-09-19 01:01:50,798 - mcp_server - INFO - [mcp_server.py:711] - Starting MCP Server on localhost:8000
+2025-09-19 01:01:50,854 - mcp_server - INFO - [mcp_server.py:722] - MCP Server running on ws://localhost:8000
+2025-09-19 01:01:50,854 - mcp_server - INFO - [mcp_server.py:723] - Available tools: ['enhance_pdf_context', 'classify_query', 'get_enhancement_info']
+2025-09-19 01:10:32,163 - mcp_server - INFO - [mcp_server.py:469] - Custom MCP Server initialized successfully
+2025-09-19 01:10:32,163 - mcp_server - INFO - [mcp_server.py:702] - Starting MCP Server on localhost:8000
+2025-09-19 01:10:32,212 - mcp_server - INFO - [mcp_server.py:713] - MCP Server running on ws://localhost:8000
+2025-09-19 01:10:32,213 - mcp_server - INFO - [mcp_server.py:714] - Available tools: ['enhance_pdf_context', 'classify_query', 'get_enhancement_info']
+2025-09-19 01:10:49,532 - mcp_server - INFO - [mcp_server.py:476] - Client 944440a0 connected
+2025-09-19 01:10:49,547 - mcp_server - INFO - [mcp_server.py:519] - [944440a0] Handling request: tools/call
+2025-09-19 01:10:49,549 - mcp_server - INFO - [mcp_server.py:519] - [944440a0] Handling request: tools/call
+2025-09-19 01:13:44,015 - mcp_server - INFO - [mcp_server.py:476] - Client 40949d0c connected
+2025-09-19 01:13:44,018 - mcp_server - INFO - [mcp_server.py:519] - [40949d0c] Handling request: tools/call

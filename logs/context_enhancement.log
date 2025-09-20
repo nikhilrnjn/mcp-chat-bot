@@ -1,0 +1,5 @@
+2025-09-19 01:13:44,019 - context_enhancer - INFO - [mcp_server.py:245] - [b643d9fc] Starting context enhancement for 3 chunks
+2025-09-19 01:13:44,019 - context_enhancer - INFO - [mcp_server.py:279] - [b643d9fc] Analyzing PDF chunks for relevance
+2025-09-19 01:13:44,019 - context_enhancer - INFO - [mcp_server.py:310] - [b643d9fc] Adding domain knowledge for domains: ['technical']
+2025-09-19 01:13:44,019 - context_enhancer - INFO - [mcp_server.py:329] - [b643d9fc] Structuring enhanced context
+2025-09-19 01:13:44,020 - context_enhancer - INFO - [mcp_server.py:272] - [b643d9fc] Context enhancement completed in 0.00s

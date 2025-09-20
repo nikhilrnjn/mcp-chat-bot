@@ -1,0 +1,61 @@
+{
+  "mcp_server": {
+    "name": "pdf-qa-enhancer",
+    "version": "1.0.0",
+    "host": "localhost",
+    "port": 8000,
+    "protocol": "websocket",
+    "max_connections": 10,
+    "heartbeat_interval": 30
+  },
+  "logging": {
+    "level": "INFO",
+    "format": "%(asctime)s - %(name)s - %(levelname)s - [%(filename)s:%(lineno)d] - %(message)s",
+    "file_rotation": true,
+    "max_file_size": "10MB",
+    "backup_count": 5,
+    "files": {
+      "main": "logs/mcp_server.log",
+      "query": "logs/query_processing.log",
+      "context": "logs/context_enhancement.log",
+      "api": "logs/api_integration.log",
+      "performance": "logs/performance.log",
+      "errors": "logs/errors.log"
+    }
+  },
+  "enhancement": {
+    "max_context_length": 4000,
+    "confidence_threshold": 0.7,
+    "enable_domain_knowledge": true,
+    "chunk_overlap_analysis": true,
+    "context_similarity_threshold": 0.8,
+    "max_enhancement_time_seconds": 10
+  },
+  "pdf_qa_integration": {
+    "wait_for_mcp_server": true,
+    "mcp_timeout_seconds": 30,
+    "retry_attempts": 3,
+    "fallback_enabled": false
+  },
+  "apis": {
+    "enabled": false,
+    "cef_api": {
+      "provider": "cef",
+      "api_key": "",
+      "base_url": "",
+      "endpoints": {
+        "primary": "",
+        "secondary": ""
+      },
+      "rate_limit": 100,
+      "timeout": 30,
+      "retry_attempts": 2
+    }
+  },
+  "performance": {
+    "enable_metrics": true,
+    "log_slow_queries": true,
+    "slow_query_threshold_seconds": 2,
+    "enable_profiling": false
+  }
+}
