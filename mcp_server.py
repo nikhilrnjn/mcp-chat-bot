@@ -330,28 +330,13 @@ class ContextEnhancer:
 
         sections = []
 
-        # Add structured header
-        sections.append("=== DOCUMENT ANALYSIS CONTEXT ===")
-        sections.append(f"Sources analyzed: {len(chunk_analysis['sources'])} documents")
-        sections.append(f"Context confidence: {chunk_analysis['average_score']:.2f}")
-        sections.append("")
-
-        # Add domain knowledge
+        # Add only essential domain knowledge (no headers)
         if domain_enhancements['context_additions']:
-            sections.append("=== DOMAIN KNOWLEDGE ===")
             for addition in domain_enhancements['context_additions']:
-                sections.append(f"• {addition}")
+                sections.append(addition)
             sections.append("")
 
-        # Add analysis framework
-        if domain_enhancements['analysis_frameworks']:
-            sections.append("=== ANALYSIS FRAMEWORK ===")
-            for framework in domain_enhancements['analysis_frameworks']:
-                sections.append(f"• {framework}")
-            sections.append("")
-
-        # Add the original PDF context
-        sections.append("=== DOCUMENT CONTENT ===")
+        # Add the original PDF context directly
         sections.append(raw_context)
 
         return "\n".join(sections)
@@ -669,30 +654,8 @@ class CustomMCPServer:
 
     def _create_enhanced_prompt(self, query: str, enhanced_context: str, api_result: Dict) -> str:
         """Create the final enhanced prompt for LLM"""
-        prompt_parts = []
-
-        prompt_parts.append("Based on the enhanced context below, please answer the question comprehensively.")
-        prompt_parts.append("The context has been analyzed and enhanced with domain knowledge for better accuracy.")
-        prompt_parts.append("")
-
-        # Add API information if available
-        if api_result.get('data') and api_result['status'] != 'disabled':
-            prompt_parts.append("=== EXTERNAL DATA ===")
-            prompt_parts.append(f"API Status: {api_result['status']}")
-            if api_result.get('message'):
-                prompt_parts.append(f"API Info: {api_result['message']}")
-            prompt_parts.append("")
-
-        # Add enhanced context
-        prompt_parts.append(enhanced_context)
-        prompt_parts.append("")
-
-        # Add the question
-        prompt_parts.append(f"Question: {query}")
-        prompt_parts.append("")
-        prompt_parts.append("Please provide a comprehensive answer based on the enhanced context above:")
-
-        return "\n".join(prompt_parts)
+        # Minimal prompt - just context and question
+        return f"{enhanced_context}\n\nQuestion: {query}\n\nAnswer:"
 
     async def start_server(self):
         """Start the MCP WebSocket server"""

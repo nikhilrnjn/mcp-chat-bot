@@ -12,6 +12,7 @@ from datetime import datetime
 from typing import List, Dict, Tuple, Optional
 from pathlib import Path
 import sys
+import json
 
 # Import your existing PDF QA system components (unchanged)
 # Core libraries
@@ -354,6 +355,8 @@ class OllamaLLM:
         self.base_url = base_url
         self.model = model
         self.api_url = f"{base_url}/api/generate"
+        # Keep model loaded to avoid reload delays
+        self.keep_alive = "30m"  # Keep for 30 minutes
 
         # Test connection
         try:
@@ -374,16 +377,73 @@ class OllamaLLM:
             logger.error("Please ensure Ollama is running and the model is available:")
             logger.error(f"ollama pull {model}")
 
+    def generate_response_stream(self, prompt: str):
+        """Generate streaming response using Ollama"""
+        payload = {
+            "model": self.model,
+            "prompt": prompt,
+            "stream": True,  # Enable streaming
+            "keep_alive": self.keep_alive,
+            "options": {
+                "temperature": 0.7,
+                "top_p": 0.9,
+                "num_predict": 256,  # Reduce from 256 to 128
+                "num_ctx": 2048,  # Keep this
+                "num_thread": 4,  # REDUCE from 8 (less CPU, more GPU)
+                "num_gpu": 999,  # Change from 1 to 999 (forces all layers)
+                "num_batch": 512,  # Keep this
+                "f16_kv": True,  # ADD: Use fp16 for key/value cache
+               # "low_vram": False,
+                "use_mmap": True,  # Add this - memory mapping
+               # "use_mlock": False  # Add this - don't lock memory
+            }
+        }
+
+        try:
+            response = requests.post(self.api_url, json=payload, stream=True, timeout=120)
+            response.raise_for_status()
+
+            full_response = ""
+            for line in response.iter_lines():
+                if line:
+                    chunk = json.loads(line)
+                    if 'response' in chunk:
+                        token = chunk['response']
+                        full_response += token
+                        print(token, end='', flush=True)  # Print as it generates
+
+                    if chunk.get('done', False):
+                        break
+
+            print()  # New line after complete response
+            return full_response
+
+        except requests.exceptions.Timeout:
+            return "Error: Request timed out. The model might be slow to respond."
+        except Exception as e:
+            logger.error(f"Error calling Ollama: {e}")
+            return f"Error generating response: {e}"
+
+
     def generate_response(self, prompt: str) -> str:
         """Generate response using Ollama"""
         payload = {
             "model": self.model,
             "prompt": prompt,
             "stream": False,
+            "keep_alive": self.keep_alive,
             "options": {
                 "temperature": 0.7,
                 "top_p": 0.9,
-                "num_predict": 512
+                "num_predict": 256,  # Reduce from 256 to 128
+                "num_ctx": 2048,  # Keep this
+                "num_thread": 4,  # REDUCE from 8 (less CPU, more GPU)
+                "num_gpu": 999,  # Change from 1 to 999 (forces all layers)
+                "num_batch": 512,  # Keep this
+                "f16_kv": True,  # ADD: Use fp16 for key/value cache
+              #  "low_vram": False,  # ADD: Don't limit VRAM usage
+                "use_mmap": True,  # Add this - memory mapping
+               # "use_mlock": False  # Add this - don't lock memory
             }
         }
 
@@ -408,7 +468,7 @@ class EnhancedPDFQASystem:
                  embedding_model: str = "all-MiniLM-L6-v2",
                  quadrant_host: str = "localhost",
                  quadrant_port: int = 6333,
-                 ollama_model: str = "llama3"):
+                 ollama_model: str = "llama3.2:3b"):
 
         self.pdf_folder = Path(pdf_folder)
         self.pdf_folder.mkdir(exist_ok=True)
@@ -646,7 +706,8 @@ class EnhancedPDFQASystem:
             enhancement_info['status'] = 'mcp_disabled'
 
         # 5. Generate answer using LLM with enhanced prompt
-        answer = self.llm.generate_response(final_prompt)
+        #answer = self.llm.generate_response(final_prompt)
+        answer = self.llm.generate_response_stream(final_prompt)
 
         return {
             'answer': answer,
