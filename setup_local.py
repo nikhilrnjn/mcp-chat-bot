@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Local Setup Script for PDF QA System with MCP Server
+Local Setup Script for data QA System with MCP Server
 Sets up directory structure, configuration, and validates environment
 """
 
@@ -15,7 +15,7 @@ import shutil
 def print_header(message):
     """Print formatted header"""
     print(f"\n{'=' * 60}")
-    print(f"🔧 {message}")
+    print(f" {message}")
     print(f"{'=' * 60}")
 
 
@@ -26,17 +26,17 @@ def print_step(step, message):
 
 def print_success(message):
     """Print success message"""
-    print(f"✅ {message}")
+    print(f" {message}")
 
 
 def print_warning(message):
     """Print warning message"""
-    print(f"⚠️  {message}")
+    print(f"  {message}")
 
 
 def print_error(message):
     """Print error message"""
-    print(f"❌ {message}")
+    print(f" {message}")
 
 
 def check_command(command):
@@ -300,7 +300,7 @@ def print_next_steps():
     """Print next steps for the user"""
     print_header("Setup Complete - Next Steps")
 
-    print("\n🚀 To start the system:")
+    print("\n To start the system:")
     print("\n1. Start Required Services:")
     print("   # Start Qdrant Vector DB")
     print("   docker run -p 6333:6333 qdrant/qdrant")
@@ -322,14 +322,14 @@ def print_next_steps():
     print("   python enhanced_pdf_qa_system.py --interactive")
     print()
 
-    print("📁 Important files:")
+    print(" Important files:")
     print("   • pdfs/              - Add your PDF files here")
     print("   • config.json        - System configuration")
     print("   • logs/              - System logs")
     print("   • processed_files.json - Tracks processed PDFs")
     print()
 
-    print("🔧 Configuration:")
+    print(" Configuration:")
     print("   • Edit config.json to customize settings")
     print("   • Check logs/ directory for debugging")
     print("   • API settings in config.json (currently disabled)")

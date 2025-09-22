@@ -18,7 +18,7 @@ import requests
 def print_header(message):
     """Print formatted header"""
     print(f"\n{'=' * 60}")
-    print(f"🚀 {message}")
+    print(f" {message}")
     print(f"{'=' * 60}")
 
 
@@ -29,17 +29,17 @@ def print_step(step, message):
 
 def print_success(message):
     """Print success message"""
-    print(f"✅ {message}")
+    print(f" {message}")
 
 
 def print_warning(message):
     """Print warning message"""
-    print(f"⚠️  {message}")
+    print(f"  {message}")
 
 
 def print_error(message):
     """Print error message"""
-    print(f"❌ {message}")
+    print(f" {message}")
 
 
 def check_service(name, host, port, path=""):

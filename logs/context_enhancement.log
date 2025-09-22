@@ -3,3 +3,43 @@
 2025-09-19 01:13:44,019 - context_enhancer - INFO - [mcp_server.py:310] - [b643d9fc] Adding domain knowledge for domains: ['technical']
 2025-09-19 01:13:44,019 - context_enhancer - INFO - [mcp_server.py:329] - [b643d9fc] Structuring enhanced context
 2025-09-19 01:13:44,020 - context_enhancer - INFO - [mcp_server.py:272] - [b643d9fc] Context enhancement completed in 0.00s
+2025-09-19 18:31:20,294 - context_enhancer - INFO - [mcp_server.py:245] - [0b320a10] Starting context enhancement for 3 chunks
+2025-09-19 18:31:20,295 - context_enhancer - INFO - [mcp_server.py:279] - [0b320a10] Analyzing PDF chunks for relevance
+2025-09-19 18:31:20,295 - context_enhancer - INFO - [mcp_server.py:310] - [0b320a10] Adding domain knowledge for domains: []
+2025-09-19 18:31:20,295 - context_enhancer - INFO - [mcp_server.py:329] - [0b320a10] Structuring enhanced context
+2025-09-19 18:31:20,296 - context_enhancer - INFO - [mcp_server.py:272] - [0b320a10] Context enhancement completed in 0.00s
+2025-09-20 15:01:00,950 - context_enhancer - INFO - [mcp_server.py:245] - [f39a9296] Starting context enhancement for 3 chunks
+2025-09-20 15:01:00,951 - context_enhancer - INFO - [mcp_server.py:279] - [f39a9296] Analyzing PDF chunks for relevance
+2025-09-20 15:01:00,952 - context_enhancer - INFO - [mcp_server.py:310] - [f39a9296] Adding domain knowledge for domains: []
+2025-09-20 15:01:00,952 - context_enhancer - INFO - [mcp_server.py:329] - [f39a9296] Structuring enhanced context
+2025-09-20 15:01:00,952 - context_enhancer - INFO - [mcp_server.py:272] - [f39a9296] Context enhancement completed in 0.00s
+2025-09-20 15:03:17,910 - context_enhancer - INFO - [mcp_server.py:245] - [92e4cac5] Starting context enhancement for 3 chunks
+2025-09-20 15:03:17,910 - context_enhancer - INFO - [mcp_server.py:279] - [92e4cac5] Analyzing PDF chunks for relevance
+2025-09-20 15:03:17,911 - context_enhancer - INFO - [mcp_server.py:310] - [92e4cac5] Adding domain knowledge for domains: []
+2025-09-20 15:03:17,911 - context_enhancer - INFO - [mcp_server.py:329] - [92e4cac5] Structuring enhanced context
+2025-09-20 15:03:17,911 - context_enhancer - INFO - [mcp_server.py:272] - [92e4cac5] Context enhancement completed in 0.00s
+2025-09-20 15:52:23,857 - context_enhancer - INFO - [mcp_server.py:245] - [01d0f6bc] Starting context enhancement for 3 chunks
+2025-09-20 15:52:23,857 - context_enhancer - INFO - [mcp_server.py:279] - [01d0f6bc] Analyzing PDF chunks for relevance
+2025-09-20 15:52:23,858 - context_enhancer - INFO - [mcp_server.py:310] - [01d0f6bc] Adding domain knowledge for domains: ['technical']
+2025-09-20 15:52:23,858 - context_enhancer - INFO - [mcp_server.py:329] - [01d0f6bc] Structuring enhanced context
+2025-09-20 15:52:23,858 - context_enhancer - INFO - [mcp_server.py:272] - [01d0f6bc] Context enhancement completed in 0.00s
+2025-09-20 15:57:16,723 - context_enhancer - INFO - [mcp_server.py:245] - [b6554b07] Starting context enhancement for 3 chunks
+2025-09-20 15:57:16,723 - context_enhancer - INFO - [mcp_server.py:279] - [b6554b07] Analyzing PDF chunks for relevance
+2025-09-20 15:57:16,723 - context_enhancer - INFO - [mcp_server.py:310] - [b6554b07] Adding domain knowledge for domains: ['technical']
+2025-09-20 15:57:16,723 - context_enhancer - INFO - [mcp_server.py:329] - [b6554b07] Structuring enhanced context
+2025-09-20 15:57:16,724 - context_enhancer - INFO - [mcp_server.py:272] - [b6554b07] Context enhancement completed in 0.00s
+2025-09-20 16:23:28,307 - context_enhancer - INFO - [mcp_server.py:245] - [c9328491] Starting context enhancement for 3 chunks
+2025-09-20 16:23:28,307 - context_enhancer - INFO - [mcp_server.py:279] - [c9328491] Analyzing PDF chunks for relevance
+2025-09-20 16:23:28,307 - context_enhancer - INFO - [mcp_server.py:310] - [c9328491] Adding domain knowledge for domains: ['technical']
+2025-09-20 16:23:28,308 - context_enhancer - INFO - [mcp_server.py:329] - [c9328491] Structuring enhanced context
+2025-09-20 16:23:28,308 - context_enhancer - INFO - [mcp_server.py:272] - [c9328491] Context enhancement completed in 0.00s
+2025-09-20 17:09:45,734 - context_enhancer - INFO - [mcp_server.py:245] - [fa743f81] Starting context enhancement for 3 chunks
+2025-09-20 17:09:45,734 - context_enhancer - INFO - [mcp_server.py:279] - [fa743f81] Analyzing PDF chunks for relevance
+2025-09-20 17:09:45,734 - context_enhancer - INFO - [mcp_server.py:310] - [fa743f81] Adding domain knowledge for domains: ['technical']
+2025-09-20 17:09:45,735 - context_enhancer - INFO - [mcp_server.py:329] - [fa743f81] Structuring enhanced context
+2025-09-20 17:09:45,735 - context_enhancer - INFO - [mcp_server.py:272] - [fa743f81] Context enhancement completed in 0.00s
+2025-09-20 17:11:56,729 - context_enhancer - INFO - [mcp_server.py:245] - [7ffc045d] Starting context enhancement for 3 chunks
+2025-09-20 17:11:56,729 - context_enhancer - INFO - [mcp_server.py:279] - [7ffc045d] Analyzing PDF chunks for relevance
+2025-09-20 17:11:56,729 - context_enhancer - INFO - [mcp_server.py:310] - [7ffc045d] Adding domain knowledge for domains: ['technical']
+2025-09-20 17:11:56,729 - context_enhancer - INFO - [mcp_server.py:329] - [7ffc045d] Structuring enhanced context
+2025-09-20 17:11:56,729 - context_enhancer - INFO - [mcp_server.py:272] - [7ffc045d] Context enhancement completed in 0.00s

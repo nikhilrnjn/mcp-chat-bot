@@ -729,8 +729,8 @@ async def main():
         # Start the server
         websocket_server = await server.start_server()
 
-        print("🚀 Custom MCP Server is running!")
-        print("📋 Available tools:")
+        print("Custom MCP Server is running!")
+        print("Available tools:")
         for tool_name, tool in server.tools.items():
             print(f"   • {tool_name}: {tool.description}")
         print()
@@ -740,9 +740,9 @@ async def main():
         await websocket_server.wait_closed()
 
     except KeyboardInterrupt:
-        print("\n⏹️ Server stopped by user")
+        print("\n Server stopped by user")
     except Exception as e:
-        print(f"❌ Server error: {e}")
+        print(f"Server error: {e}")
         logging.getLogger('errors').error(f"Server startup failed: {e}")
 
 
