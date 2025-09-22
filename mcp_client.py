@@ -313,10 +313,10 @@ async def test_mcp_client():
             )
             print("Context Enhancement:", json.dumps(enhancement, indent=2))
 
-            print("✅ MCP Client test completed successfully!")
+            print(" MCP Client test completed successfully!")
 
     except Exception as e:
-        print(f"❌ MCP Client test failed: {e}")
+        print(f" MCP Client test failed: {e}")
 
 if __name__ == "__main__":
     asyncio.run(test_mcp_client())

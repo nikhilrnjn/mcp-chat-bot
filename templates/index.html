@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PDF QA System</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            margin-bottom: 30px;
+            color: #333;
+        }
+
+        .query-section {
+            margin-bottom: 30px;
+        }
+
+        .input-group {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        #questionInput {
+            flex: 1;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 16px;
+        }
+
+        button {
+            padding: 12px 24px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background-color: #0056b3;
+        }
+
+        button:disabled {
+            background-color: #ccc;
+            cursor: not-allowed;
+        }
+
+        .answer-section {
+            margin-bottom: 30px;
+            padding: 20px;
+            background-color: #f8f9fa;
+            border-radius: 4px;
+            min-height: 100px;
+        }
+
+        .answer-section h3 {
+            margin-bottom: 10px;
+            color: #555;
+        }
+
+        .answer-text {
+            white-space: pre-wrap;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        .loading {
+            color: #666;
+            font-style: italic;
+        }
+
+        .history-section {
+            border-top: 2px solid #eee;
+            padding-top: 20px;
+        }
+
+        .history-section h3 {
+            margin-bottom: 15px;
+            color: #555;
+        }
+
+        .history-item {
+            background-color: #f8f9fa;
+            padding: 15px;
+            border-radius: 4px;
+            margin-bottom: 10px;
+            border-left: 3px solid #007bff;
+        }
+
+        .history-question {
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 5px;
+        }
+
+        .history-answer {
+            color: #666;
+            font-size: 14px;
+            white-space: pre-wrap;
+            line-height: 1.5;
+        }
+
+        .history-time {
+            font-size: 12px;
+            color: #999;
+            margin-top: 5px;
+        }
+
+        .clear-btn {
+            background-color: #dc3545;
+            margin-top: 10px;
+        }
+
+        .clear-btn:hover {
+            background-color: #c82333;
+        }
+
+        .error {
+            color: #dc3545;
+            padding: 10px;
+            background-color: #f8d7da;
+            border-radius: 4px;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>PDF Question Answering System</h1>
+
+        <!-- Query Section -->
+        <div class="query-section">
+            <div class="input-group">
+                <input
+                    type="text"
+                    id="questionInput"
+                    placeholder="Ask a question about your PDFs..."
+                    onkeypress="if(event.key==='Enter') askQuestion()"
+                >
+                <button onclick="askQuestion()" id="askBtn">Ask</button>
+            </div>
+        </div>
+
+        <!-- Answer Section -->
+        <div class="answer-section">
+            <h3>Answer:</h3>
+            <div id="answerText" class="answer-text">Your answer will appear here...</div>
+        </div>
+
+        <!-- History Section -->
+        <div class="history-section">
+            <h3>Recent Questions (Last 5)</h3>
+            <div id="historyContainer"></div>
+            <button class="clear-btn" onclick="clearHistory()">Clear History</button>
+        </div>
+    </div>
+
+    <script>
+        // Load history on page load
+        window.onload = function() {
+            loadHistory();
+        };
+
+        async function askQuestion() {
+            const questionInput = document.getElementById('questionInput');
+            const question = questionInput.value.trim();
+
+            if (!question) {
+                alert('Please enter a question');
+                return;
+            }
+
+            const answerDiv = document.getElementById('answerText');
+            const askBtn = document.getElementById('askBtn');
+
+            // Show loading
+            answerDiv.innerHTML = '<span class="loading">Processing your question...</span>';
+            askBtn.disabled = true;
+
+            try {
+                const response = await fetch('/query', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({ question: question })
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    // Display answer
+                    answerDiv.innerHTML = '<span class="answer-text">' + escapeHtml(data.answer) + '</span>';
+
+                    // Update history
+                    displayHistory(data.history);
+
+                    // Clear input
+                    questionInput.value = '';
+                } else {
+                    answerDiv.innerHTML = '<div class="error">Error: ' + escapeHtml(data.error) + '</div>';
+                }
+            } catch (error) {
+                answerDiv.innerHTML = '<div class="error">Error: ' + escapeHtml(error.message) + '</div>';
+            } finally {
+                askBtn.disabled = false;
+                questionInput.focus();
+            }
+        }
+
+        async function loadHistory() {
+            try {
+                const response = await fetch('/history');
+                const data = await response.json();
+                displayHistory(data.history);
+            } catch (error) {
+                console.error('Error loading history:', error);
+            }
+        }
+
+        function displayHistory(history) {
+            const container = document.getElementById('historyContainer');
+
+            if (!history || history.length === 0) {
+                container.innerHTML = '<p style="color: #999;">No questions yet</p>';
+                return;
+            }
+
+            container.innerHTML = history.map(item => `
+                <div class="history-item">
+                    <div class="history-question">Q: ${escapeHtml(item.question)}</div>
+                    <div class="history-answer">A: ${escapeHtml(item.answer)}</div>
+                    <div class="history-time">${item.timestamp}</div>
+                </div>
+            `).join('');
+        }
+
+        async function clearHistory() {
+            if (!confirm('Clear all history?')) return;
+
+            try {
+                await fetch('/clear', { method: 'POST' });
+                document.getElementById('historyContainer').innerHTML = '<p style="color: #999;">No questions yet</p>';
+            } catch (error) {
+                alert('Error clearing history: ' + error.message);
+            }
+        }
+
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+    </script>
+</body>
+</html>
